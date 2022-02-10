@@ -1,5 +1,5 @@
 # Different DSL's
-There are several DSLs, but for this project I decided to opt for `Gradle DSL`. 
+There are several DSLs, but for this project I decided to opt for `Groovy DSL`. 
 
 # Example build.gradle Format
 ```groovy

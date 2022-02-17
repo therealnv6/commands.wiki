@@ -31,7 +31,7 @@ class TestCommand
 {
     @Default // parent command, uses @Command parameter of parent class.
     @CommandPermission("permission")
-    fun default(executor: KordExecutor, amount: Int)
+    suspend fun default(executor: KordExecutor, amount: Int)
     {
         for (i in 0..amount)
         {
@@ -41,7 +41,7 @@ class TestCommand
 
     @Command("subcommand|subcommandalias1") // subcommand of parent command
     @CommandPermission("permission")
-    fun subcommand(executor: KordExecutor, message: Array<String>)
+    suspend fun subcommand(executor: KordExecutor, message: Array<String>)
     {
         executor.replyToMessage(message.joinToString(" "))
     }
@@ -54,7 +54,7 @@ class TestCommand
 {
     @Command("name|alias1|alias2") // first parent command
     @CommandPermission("permission")
-    fun command1(executor: KordExecutor, amount: Int)
+    suspend fun command1(executor: KordExecutor, amount: Int)
     {
         for (i in 0..amount)
         {
@@ -64,7 +64,7 @@ class TestCommand
 
     @Command("command2name|command2alias") // other parent command
     @CommandPermission("permission")
-    fun command2(executor: KordExecutor, message: Array<String>)
+    suspend fun command2(executor: KordExecutor, message: Array<String>)
     {
         executor.replyToMessage(message.joinToString(" "))
     }
@@ -80,14 +80,14 @@ object TestCommand
     @Default
     @HelpDescription("Show this menu")
     @CommandPermission("hello.test")
-    fun test()
+    suspend fun test()
     {
         println("called test() body") // this won't print!
     }
 
     @Command("bye")
     @HelpDescription("Broadcast a message.")
-    fun bye(executor: KordExecutor, lol: Array<String>)
+    suspend fun bye(executor: KordExecutor, lol: Array<String>)
     {
         val message = executor.message
         
